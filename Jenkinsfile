@@ -9,7 +9,8 @@ pipeline {
     stages {
         stage('Clone Repository') {
             steps {
-                git 'https://github.com/vijaypare-tech/ci-cd-pipeline.git'
+                git branch: 'main', url: 'https://github.com/vijaypare-tech/ci-cd-pipeline.git'
+
             }
         }
 
@@ -37,7 +38,7 @@ pipeline {
                 script {
                     sh 'docker stop ci-cd-app || true'
                     sh 'docker rm ci-cd-app || true'
-                    sh "docker run -d -p 8080:5000 --name ci-cd-app ${IMAGE_NAME}:latest"
+                    sh "docker run -d -p 9090:5000 --name ci-cd-app ${IMAGE_NAME}:latest"
                 }
             }
         }
